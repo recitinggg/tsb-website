@@ -1,0 +1,4 @@
+# How Netlify serves this site: the files as they are, from the top folder. There is nothing to build.
+[build]
+  publish = "."
+  command = ""
