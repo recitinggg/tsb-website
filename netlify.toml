@@ -1,4 +1,5 @@
-# How Netlify serves this site: the files as they are, from the top folder. There is nothing to build.
+# How Netlify serves this site: the files in `public/`, as they are. There is nothing to build.
+# Only that folder is published, so notes and settings kept beside it are never on the website.
 [build]
-  publish = "."
+  publish = "public"
   command = ""
