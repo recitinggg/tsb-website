@@ -131,9 +131,9 @@
           return;
         }
         const data = await res.json().catch(() => ({}));
-        tellNote((data.errors && data.errors[0] && data.errors[0].message) || 'Something went wrong. Please email info@thesandwichbox.com instead.', 'bad');
+        tellNote((data.errors && data.errors[0] && data.errors[0].message) || 'Something went wrong. Please email info@sandwichbox.co instead.', 'bad');
       } catch {
-        tellNote('We could not send it (no connection). Please try again, or email info@thesandwichbox.com.', 'bad');
+        tellNote('We could not send it (no connection). Please try again, or email info@sandwichbox.co.', 'bad');
       }
       button.disabled = false;
       button.textContent = 'Send request';
