@@ -19,9 +19,9 @@ const dishes = {
   strips: { name: 'TSB’s Crispy Strips', price: 26, photo: 'menu-6.webp', short: 'Four crispy chicken strips with dip.', long: 'Four pieces of crispy chicken strips with dip.' },
 };
 const spots = [
-  { id: 'szr', name: 'Sheikh Zayed Road', where: 'Voco Dubai by IHG', address: 'Voco Dubai by IHG,<br>Sheikh Zayed Road', big: '24/7', state: '<p class="spot__state"><span class="dot"></span><span>Open now</span></p>', hours: 'Open 24 hours, every day', tel: ['+97143595021', '+971 4 359 5021'], map: 'https://www.google.com/maps/search/?api=1&query=Voco+Dubai+Sheikh+Zayed+Road+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box' },
-  { id: 'motor-city', name: 'Motor City', where: 'ENOC Tasjeel', address: 'ENOC Tasjeel,<br>Motor City', big: '7am–3am', state: '<p class="spot__state" data-open="7-3"><span class="dot"></span><span data-say>Open daily</span></p>', hours: '7am to 3am, every day', tel: ['+97145754616', '+971 4 575 4616'], map: 'https://www.google.com/maps/search/?api=1&query=ENOC+Tasjeel+Motor+City+Dubai+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box-restaurant' },
-  { id: 'jumeirah', name: 'Jumeirah', where: 'Jumeirah Beach Road', address: 'Jumeirah Beach Road,<br>Jumeirah', big: 'Now open', state: '<p class="spot__state is-new"><span>New</span></p>', hours: null, tel: null, map: 'https://www.google.com/maps/search/?api=1&query=The+Sandwich+Box+Jumeirah+Beach+Road+Dubai', order: null },
+  { id: 'szr', name: 'Sheikh Zayed Road', where: 'Voco Dubai by IHG', address: 'Voco Dubai by IHG,<br> Sheikh Zayed Road', big: '24/7', state: '<p class="spot__state"><span class="dot"></span><span>Open now</span></p>', hours: 'Open 24 hours, every day', tel: ['+97143595021', '+971 4 359 5021'], map: 'https://www.google.com/maps/search/?api=1&query=Voco+Dubai+Sheikh+Zayed+Road+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box' },
+  { id: 'motor-city', name: 'Motor City', where: 'ENOC Tasjeel', address: 'ENOC Tasjeel,<br> Motor City', big: '7am–3am', state: '<p class="spot__state" data-open="7-3"><span class="dot"></span><span data-say>Open daily</span></p>', hours: '7am to 3am, every day', tel: ['+97145754616', '+971 4 575 4616'], map: 'https://www.google.com/maps/search/?api=1&query=ENOC+Tasjeel+Motor+City+Dubai+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box-restaurant' },
+  { id: 'jumeirah', name: 'Jumeirah', where: 'Jumeirah Beach Road', address: 'Jumeirah Beach Road,<br> Jumeirah', big: 'Now open', state: '<p class="spot__state is-new"><span>New</span></p>', hours: null, tel: null, map: 'https://www.google.com/maps/search/?api=1&query=The+Sandwich+Box+Jumeirah+Beach+Road+Dubai', order: null },
 ];
 
 // ---- The pieces every page shares ----
@@ -69,7 +69,7 @@ const nav = (file) => `
 const foot = ({ bar }) => `
 <footer class="foot">
   <div class="wrap">
-    <p class="foot__say">Real ingredients.<br><em>Unreal taste.</em></p>
+    <p class="foot__say">Real ingredients.<br> <em>Unreal taste.</em></p>
     <div class="foot__cols">
       <div>
         <p class="foot__h">Visit</p>
@@ -159,7 +159,7 @@ pages.index = head({
     <div class="wrap hero__in">
       <div class="hero__text">
         <p class="status" data-in style="--i:0"><span class="dot"></span>Open 24/7 on Sheikh Zayed Road</p>
-        <h1 data-in style="--i:1">Dubai’s<br>smash<br>burger.</h1>
+        <h1 data-in style="--i:1">Dubai’s<br> smash<br> burger.</h1>
         <p class="hero__lead" data-in style="--i:2"><strong>Real ingredients. Unreal taste.</strong> Smashed fresh to order at three spots across the city.</p>
         <div class="actions" data-in style="--i:3" data-first-action>
           <a class="btn btn--sun btn--lg" href="/visit">Order now</a>
@@ -182,7 +182,7 @@ pages.index = head({
   <section class="section" id="menu-picks">
     <div class="wrap">
       <div class="head">
-        <h2>A tight menu,<br>done right.</h2>
+        <h2>A tight menu,<br> done right.</h2>
         <div class="head__side"><p>Smashed to order, never sitting around.</p><a class="more" href="/menu"><span>Full menu</span> ${arrow}</a></div>
       </div>
       <ul class="dishes">
@@ -216,7 +216,7 @@ pages.index = head({
   <section class="section" id="visit">
     <div class="wrap">
       <div class="head">
-        <h2>Three spots<br>across Dubai.</h2>
+        <h2>Three spots<br> across Dubai.</h2>
         <div class="head__side"><p>Walk in, pick up, or get it delivered.</p><a class="more" href="/visit"><span>All locations</span> ${arrow}</a></div>
       </div>
       <div class="spots">${spots.map((s) => spot(s)).join('')}
@@ -228,7 +228,7 @@ pages.index = head({
     <div class="wrap band">
       <div>
         <p class="kicker">Catering</p>
-        <h2>Feeding<br>a crowd?</h2>
+        <h2>Feeding<br> a crowd?</h2>
         <p class="lead">The easiest, best way to feed the whole team. Let us cater your next thing.</p>
         <div class="actions"><a class="btn btn--sun btn--lg" href="/catering">Plan your catering ${arrow}</a></div>
       </div>
@@ -254,7 +254,7 @@ pages.menu = head({
     <div class="wrap">
       <p class="kicker">The menu</p>
       <div class="top__row">
-        <h1>Seriously<br>fresh.</h1>
+        <h1>Seriously<br> fresh.</h1>
         <p class="lead">A tight menu, done right. Smashed to order, never sitting around.</p>
       </div>
       <nav class="jump" aria-label="Parts of the menu" data-first-action><a href="#burgers">Smash burgers</a><a href="#chicken">Chicken</a><a href="#sides">Sides</a></nav>
@@ -305,7 +305,7 @@ pages.visit = head({
     <div class="wrap">
       <p class="kicker">Locations</p>
       <div class="top__row">
-        <h1>Find<br>the box.</h1>
+        <h1>Find<br> the box.</h1>
         <p class="lead">Three smash burger spots across Dubai: on Sheikh Zayed Road at Voco Dubai, in Motor City at ENOC Tasjeel, and on Jumeirah Beach Road. Come say hi.</p>
       </div>
     </div>
@@ -338,7 +338,7 @@ pages.catering = head({
     <div class="wrap">
       <p class="kicker">Catering</p>
       <div class="top__row">
-        <h1>Feeding<br>a crowd?</h1>
+        <h1>Feeding<br> a crowd?</h1>
         <p class="lead">Whether it’s a working lunch for the office or a celebration with friends, we bring crowd-pleasing smash burgers that are easy to order and even better to eat.</p>
       </div>
     </div>
