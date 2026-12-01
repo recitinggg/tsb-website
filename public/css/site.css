@@ -240,7 +240,7 @@ p { text-wrap: pretty; }
 .spot__state .dot { background: var(--green); box-shadow: 0 0 0 4px rgba(28, 122, 90, .16); }
 .spot__state.is-shut { background: #F1ECE6; color: var(--ink-2); }
 .spot__state.is-shut .dot { background: #A89B92; box-shadow: none; }
-.spot__state.is-new { background: var(--mustard); color: var(--ink); padding: 0 12px; }
+.chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; margin-left: 6px; border-radius: 999px; background: var(--mustard); color: var(--ink); font: 700 13px/1 var(--text); font-stretch: 100%; letter-spacing: 0; vertical-align: middle; position: relative; top: -.12em; }
 .spot__hours { font: 800 clamp(2.9rem, 5vw, 4.4rem)/.9 var(--display); font-stretch: 80%; letter-spacing: -.008em; margin: clamp(28px, 4vw, 56px) 0 14px; white-space: nowrap; color: var(--red); }
 .spot__name { font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1; }
 .spot__facts { margin-top: 20px; border-top: 1px solid var(--line); }

@@ -21,7 +21,7 @@ const dishes = {
 const spots = [
   { id: 'szr', name: 'Sheikh Zayed Road', where: 'Voco Dubai by IHG', address: 'Voco Dubai by IHG,<br> Sheikh Zayed Road', big: '24/7', state: '<p class="spot__state"><span class="dot"></span><span>Open now</span></p>', hours: 'Open 24 hours, every day', tel: ['+97143595021', '+971 4 359 5021'], map: 'https://www.google.com/maps/search/?api=1&query=Voco+Dubai+Sheikh+Zayed+Road+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box' },
   { id: 'motor-city', name: 'Motor City', where: 'ENOC Tasjeel', address: 'ENOC Tasjeel,<br> Motor City', big: '7am–3am', state: '<p class="spot__state" data-open="7-3"><span class="dot"></span><span data-say>Open daily</span></p>', hours: '7am to 3am, every day', tel: ['+97145754616', '+971 4 575 4616'], map: 'https://www.google.com/maps/search/?api=1&query=ENOC+Tasjeel+Motor+City+Dubai+The+Sandwich+Box', order: 'https://www.talabat.com/uae/the-sandwich-box-restaurant' },
-  { id: 'jumeirah', name: 'Jumeirah', where: 'Jumeirah Beach Road', address: 'Jumeirah Beach Road,<br> Jumeirah', big: 'Now open', state: '<p class="spot__state is-new"><span>New</span></p>', hours: null, tel: null, map: 'https://www.google.com/maps/search/?api=1&query=The+Sandwich+Box+Jumeirah+Beach+Road+Dubai', order: null },
+  { id: 'jumeirah', name: 'Jumeirah', where: 'Jumeirah Beach Road', address: 'Jumeirah Beach Road,<br> Jumeirah', big: '7am–3am', state: '<p class="spot__state" data-open="7-3"><span class="dot"></span><span data-say>Open daily</span></p>', fresh: true, hours: '7am to 3am, every day', tel: ['+97143790426', '+971 4 379 0426'], map: 'https://www.google.com/maps/search/?api=1&query=The+Sandwich+Box+Jumeirah+Beach+Road+Dubai', order: null },
 ];
 
 // ---- The pieces every page shares ----
@@ -76,7 +76,7 @@ const foot = ({ bar }) => `
         <ul>
           <li><b>Sheikh Zayed Road</b>Voco Dubai by IHG · 24/7</li>
           <li><b>Motor City</b>ENOC Tasjeel · 7am–3am</li>
-          <li><b>Jumeirah</b>Jumeirah Beach Road</li>
+          <li><b>Jumeirah</b>Jumeirah Beach Road · 7am–3am</li>
         </ul>
       </div>
       <div>
@@ -131,7 +131,7 @@ const spot = (s, { full } = {}) => `
       <article class="spot" id="${s.id}">
         ${s.state}
         <p class="spot__hours">${s.big}</p>
-        <${full ? 'h2' : 'h3'} class="spot__name">${s.name}</${full ? 'h2' : 'h3'}>
+        <${full ? 'h2' : 'h3'} class="spot__name">${s.name}${s.fresh ? ' <span class="chip">New</span>' : ''}</${full ? 'h2' : 'h3'}>
         <dl class="spot__facts">
           <div><dt>Address</dt><dd>${full ? s.address : s.where}</dd></div>
           ${s.hours ? `<div><dt>Hours</dt><dd>${s.hours}</dd></div>` : ''}
@@ -140,7 +140,7 @@ const spot = (s, { full } = {}) => `
         <div class="spot__go">
           ${s.order ? `<a class="btn btn--red" href="${s.order}" target="_blank" rel="noopener">Order on Talabat</a>` : ''}
           <a class="btn ${s.order ? 'btn--line' : 'btn--ink'}" href="${s.map}" target="_blank" rel="noopener">Get directions</a>
-          ${s.order ? '' : '<a class="btn btn--line" href="https://www.instagram.com/thesandwichbox" target="_blank" rel="noopener">Instagram</a>'}
+          ${s.order || !s.tel ? '' : `<a class="btn btn--line" href="tel:${s.tel[0]}">Call</a>`}
         </div>
       </article>`;
 
@@ -297,7 +297,7 @@ ${foot({ bar: true })}`;
 pages.visit = head({
   file: 'visit',
   title: 'Locations | The Sandwich Box',
-  description: 'Find The Sandwich Box in Dubai: Sheikh Zayed Road at Voco Dubai (open 24/7), Motor City at ENOC Tasjeel (7am to 3am) and Jumeirah Beach Road.',
+  description: 'Find The Sandwich Box in Dubai: Sheikh Zayed Road at Voco Dubai (open 24/7), Motor City at ENOC Tasjeel (7am to 3am) and Jumeirah Beach Road (7am to 3am).',
 }) + `
 <body>${nav('visit')}
 <main id="main">
