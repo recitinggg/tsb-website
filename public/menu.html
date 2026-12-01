@@ -1,585 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu | The Sandwich Box</title>
+<meta name="description" content="The Sandwich Box menu: smash burgers, crispy chicken and seasoned fries, smashed fresh to order in Dubai. Burgers from AED 23.">
+<meta name="theme-color" content="#B50A27">
+<link rel="canonical" href="https://sandwichbox.co/menu">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Sandwich Box">
+<meta property="og:title" content="Menu | The Sandwich Box">
+<meta property="og:description" content="The Sandwich Box menu: smash burgers, crispy chicken and seasoned fries, smashed fresh to order in Dubai. Burgers from AED 23.">
+<meta property="og:image" content="https://sandwichbox.co/img/menu-1.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/touch-icon.png">
-<meta name="theme-color" content="#C4362B">
-
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menu — Smash Burgers in Dubai | The Sandwich Box</title>
-<meta name="description" content="The full Sandwich Box menu — smash burgers, crispy chicken and sides, smashed fresh to order in Dubai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cherry:#C4362B; --cherry-deep:#A22A21; --cream:#F4ECE1; --cream-2:#FBF6EE;
-  --teal:#2E7A6F; --teal-deep:#215A52; --mustard:#F0C548; --ink:#2B2320;
-  --paper-shadow:rgba(43,35,32,.14);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Figtree',system-ui,sans-serif; color:var(--ink);
-  background:var(--cream); line-height:1.55; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-h1,h2,h3,.disp{font-family:'DynaPuff','Figtree',cursive; font-weight:700; line-height:.98; letter-spacing:-.01em}
-.bungee{font-family:'Bungee',sans-serif; font-weight:400; letter-spacing:.02em}
-a{color:inherit; text-decoration:none}
-img{display:block; max-width:100%}
-.wrap{max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,56px)}
-
-/* ---------- NAV ---------- */
-.nav{
-  position:sticky; top:0; z-index:50; background:var(--cream);
-  border-bottom:2.5px solid var(--ink);
-}
-.nav-inner{display:flex; align-items:center; justify-content:space-between; height:68px}
-.logo{font-family:'Bungee',sans-serif; font-size:14px; color:var(--cherry); letter-spacing:.02em; line-height:1.05; text-align:center}
-.nav-links{display:flex; gap:clamp(18px,3vw,40px); align-items:center}
-.nav-links a{font-weight:600; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); transition:color .18s}
-.nav-links a:hover{color:var(--cherry)}
-.nav-cta{
-  background:var(--mustard); color:var(--cherry-deep)!important; font-family:'Bungee',sans-serif;
-  font-size:12.5px; padding:11px 20px; border-radius:100px; border:2px solid var(--ink);
-  box-shadow:2px 2px 0 var(--ink); transition:transform .12s, box-shadow .12s;
-}
-.nav-cta:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
-.burger-menu{display:none; background:none; border:0; cursor:pointer; flex-direction:column; gap:5px}
-.burger-menu span{width:26px; height:3px; background:var(--ink); border-radius:2px}
-
-/* ---------- HERO (full red, burger bleeds off bottom) ---------- */
-.hero{background:#B20925; padding:clamp(26px,4vw,52px) 0 0; text-align:center; position:relative; overflow:hidden}
-.hero .eyebrow{
-  display:inline-block; font-family:'Bungee',sans-serif; font-size:12px; letter-spacing:.18em;
-  color:var(--mustard); border:2px solid var(--mustard); border-radius:100px; padding:7px 18px; margin-bottom:22px;
-}
-.hero h1{font-size:clamp(44px,9vw,112px); color:var(--cream); text-transform:uppercase; text-shadow:0 3px 0 rgba(0,0,0,.12)}
-.hero h1 .teal{color:var(--mustard); display:block}
-.hero .sub{
-  max-width:520px; margin:22px auto 0; font-size:clamp(16px,2vw,19px); color:var(--cream-2); font-weight:500; opacity:.95;
-}
-.hero-cta{
-  display:inline-block; margin-top:28px; background:var(--mustard); color:var(--cherry-deep);
-  font-family:'Bungee',sans-serif; font-size:17px; padding:16px 40px; border-radius:100px;
-  border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s;
-}
-.hero-cta:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink)}
-/* burger bleeds off bottom, no border/box, full-bleed width */
-.hero-img-wrap{margin-top:clamp(4px,1vw,14px); position:relative; width:100vw; margin-left:calc(50% - 50vw)}
-.hero-img-wrap::before{
-  content:''; position:absolute; inset:0 0 auto 0; height:90px; z-index:1; pointer-events:none;
-  background:linear-gradient(to bottom, #B20925 0%, rgba(178,9,37,0) 100%);
-}
-.hero-img{
-  display:block; width:100%; margin:0 0 -1px;
-  height:auto; object-fit:contain; object-position:center bottom;
-  border:0; border-radius:0; box-shadow:none;
-}
-.hero-stripe{
-  position:relative; z-index:2; background:var(--mustard);
-  border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
-  overflow:hidden; white-space:nowrap;
-}
-.marquee{display:inline-flex; will-change:transform; animation:scroll 26s linear infinite}
-.marquee span{
-  font-family:'Bungee',sans-serif; color:var(--cherry); font-size:clamp(20px,3vw,30px);
-  padding:14px 28px; letter-spacing:.04em;
-}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee{animation:none}}
-
-/* ---------- STORY ---------- */
-.story{background:var(--cream); padding:clamp(56px,8vw,110px) 0}
-.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,80px); align-items:center}
-.story h2{font-size:clamp(30px,4.5vw,52px); color:var(--ink); margin-bottom:20px}
-.story h2 .cherry{color:var(--cherry)}
-.story p{font-size:17px; color:var(--teal-deep); margin-bottom:16px; max-width:46ch}
-.story-photo{
-  border-radius:20px; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--teal);
-  aspect-ratio:1/1; object-fit:cover; width:100%;
-}
-
-/* ---------- QUOTE ---------- */
-.quote{background:var(--teal); color:var(--cream); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); padding:clamp(50px,7vw,96px) 0; text-align:center}
-.quote .eyebrow{font-family:'Bungee',sans-serif; font-size:12px; letter-spacing:.2em; color:var(--mustard); margin-bottom:22px; display:block}
-.quote blockquote{font-family:'DynaPuff',cursive; font-weight:700; font-size:clamp(24px,3.6vw,44px); line-height:1.12; max-width:16ch; margin:0 auto}
-.quote cite{display:block; margin-top:26px; font-style:normal; font-weight:600; font-size:15px; letter-spacing:.04em; color:var(--cream-2); opacity:.85}
-
-/* ---------- MENU ---------- */
-.menu{background:var(--cream); padding:clamp(56px,8vw,110px) 0}
-.menu-head{text-align:center; margin-bottom:clamp(36px,5vw,64px)}
-.menu-head .eyebrow{font-family:'Bungee',sans-serif; font-size:12px; letter-spacing:.2em; color:var(--teal); display:block; margin-bottom:14px}
-.menu-head h2{font-size:clamp(32px,5vw,60px); color:var(--cherry); text-transform:uppercase}
-.menu-head p{margin-top:14px; color:var(--teal-deep); font-weight:500; font-size:17px; max-width:44ch; margin-left:auto; margin-right:auto}
-/* menu board — 7th-street style */
-.board{
-  background:var(--cream-2); border:3px solid var(--ink); border-radius:28px;
-  box-shadow:8px 8px 0 var(--ink); padding:clamp(26px,4vw,52px);
-}
-.board-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,40px) clamp(30px,5vw,72px)}
-.mitem{
-  position:relative; display:grid; grid-template-columns:1fr auto; align-items:start;
-  gap:14px; padding-bottom:clamp(18px,2.5vw,26px); border-bottom:2px dashed rgba(43,35,32,.18);
-}
-.mitem:last-child{border-bottom:0}
-.mitem h3{
-  font-family:'DynaPuff',cursive; font-weight:700; text-transform:uppercase;
-  font-size:clamp(20px,2.4vw,29px); color:var(--teal); line-height:.95; letter-spacing:-.01em;
-}
-.mitem .tag{
-  display:inline-block; margin-top:9px; font-family:'Bungee',sans-serif; font-size:9.5px;
-  letter-spacing:.08em; color:var(--cream); background:var(--cherry); border:2px solid var(--ink);
-  border-radius:100px; padding:4px 11px;
-}
-.mitem .price{font-family:'Bungee',sans-serif; color:var(--cherry); white-space:nowrap; line-height:.8; text-align:right}
-.mitem .price .cur{display:block; font-size:12px; letter-spacing:.06em; margin-bottom:3px; color:var(--teal-deep)}
-.mitem .price .num{font-size:clamp(30px,3.6vw,44px)}
-/* upgrade box (A Smash Burger) */
-.upgrade{
-  grid-column:1 / -1; margin-top:6px; background:var(--teal); color:var(--cream);
-  border:3px solid var(--ink); border-radius:20px; padding:clamp(20px,3vw,30px) clamp(22px,3.5vw,36px);
-  display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px 28px;
-}
-.upgrade .up-eyebrow{font-family:'Bungee',sans-serif; font-size:10px; letter-spacing:.14em; color:var(--mustard); display:block; margin-bottom:8px}
-.upgrade h3{font-family:'DynaPuff',cursive; font-weight:700; text-transform:uppercase; font-size:clamp(24px,3vw,38px); line-height:.95; color:var(--cream)}
-.upgrade p{margin-top:10px; font-size:14.5px; color:var(--cream-2); max-width:46ch; opacity:.92}
-.upgrade .price{font-family:'Bungee',sans-serif; text-align:right; line-height:.8; color:var(--mustard)}
-.upgrade .price .cur{display:block; font-size:12px; letter-spacing:.06em; margin-bottom:3px; color:var(--cream-2)}
-.upgrade .price .num{font-size:clamp(36px,4.5vw,56px)}
-/* comes-with strip */
-.comes-with{
-  margin-top:clamp(22px,3vw,32px); border:3px solid var(--ink); border-radius:100px;
-  padding:15px 26px; text-align:center; background:var(--cream);
-  font-family:'Bungee',sans-serif; font-size:clamp(11px,1.4vw,14px); letter-spacing:.03em;
-  color:var(--ink); box-shadow:3px 3px 0 var(--ink);
-}
-.menu-cta-row{text-align:center; margin-top:clamp(28px,4vw,40px)}
-
-/* ---------- CATERING BAND ---------- */
-.cater{background:var(--cherry); color:var(--cream); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); padding:clamp(50px,7vw,90px) 0; text-align:center}
-.cater h2{font-size:clamp(30px,4.5vw,52px); text-transform:uppercase; margin-bottom:14px}
-.cater p{max-width:40ch; margin:0 auto 28px; font-size:17px; opacity:.92; font-weight:500}
-.cater .hero-cta{margin-top:0}
-
-/* ---------- FOOTER ---------- */
-.foot{background:var(--ink); color:var(--cream); padding:clamp(50px,7vw,84px) 0 30px}
-.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:44px; margin-bottom:48px}
-.foot h4{font-family:'Bungee',sans-serif; font-size:13px; letter-spacing:.12em; color:var(--mustard); margin-bottom:18px}
-.foot .flogo{font-family:'Bungee',sans-serif; font-size:26px; color:var(--cream); line-height:.82; margin-bottom:16px}
-.foot .flogo small{display:block; font-size:10px; letter-spacing:.3em; color:var(--mustard); margin-top:4px}
-.foot p, .foot a{font-size:15px; color:#E9DFD2; margin-bottom:8px}
-.foot a:hover{color:var(--mustard)}
-.foot .social{display:flex; gap:14px; margin-top:8px}
-.foot .social a{width:40px; height:40px; border:2px solid var(--cream); border-radius:100px; display:grid; place-items:center; transition:.15s}
-.foot .social a:hover{background:var(--mustard); border-color:var(--mustard)}
-.foot .social svg{width:18px; height:18px; fill:var(--cream)}
-.foot .social a:hover svg{fill:var(--ink)}
-.foot-bottom{border-top:1px solid rgba(244,236,225,.2); padding-top:24px; text-align:center; font-size:13px; color:#B9AEA0}
-
-/* ---------- RESPONSIVE ---------- */
-@media(max-width:820px){
-  .nav-links{position:fixed; inset:68px 0 auto 0; background:var(--cream); flex-direction:column; gap:0; border-bottom:3px solid var(--ink); transform:translateY(-120%); transition:transform .28s; padding:8px 0}
-  .nav-links.open{transform:translateY(0)}
-  .nav-links a{padding:16px 24px; width:100%; text-align:center; border-top:1px solid rgba(43,35,32,.1)}
-  .nav-links .nav-cta{margin:10px auto; width:calc(100% - 48px)}
-  .burger-menu{display:flex}
-  .story-grid{grid-template-columns:1fr}
-  .board-grid{grid-template-columns:1fr; gap:0}
-  .mitem{padding:18px 0; border-bottom:2px dashed rgba(43,35,32,.18)}
-  .upgrade{grid-template-columns:1fr; text-align:left}
-  .upgrade .price{text-align:left}
-  .foot-grid{grid-template-columns:1fr; gap:32px}
-}
-
-/* ================= TSB MOTION KIT ================= */
-/* Scroll reveals (elements tagged by JS; no JS = fully visible) */
-.anim .rv{opacity:0; transform:translateY(24px);
-  transition:opacity .6s cubic-bezier(.22,.9,.3,1), transform .6s cubic-bezier(.22,.9,.3,1)}
-.anim .rv.rv-in{opacity:1; transform:none}
-
-/* Hero entrance (all pages share the eyebrow / h1 / p pattern) */
-@keyframes tsbFadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes tsbFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes tsbPopIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-@keyframes tsbSmashIn{
-  0%{opacity:0; transform:translateY(-46px)}
-  55%{opacity:1; transform:translateY(0) scale(1.05,.92)}
-  78%{transform:scale(.985,1.02)}
-  100%{opacity:1; transform:none}
-}
-@keyframes tsbRiseUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){
-  .anim :is(.hero,.menu-hero,.cat-hero,.visit-hero) .eyebrow{animation:tsbFadeDown .5s .05s backwards}
-  .anim :is(.hero,.menu-hero,.cat-hero,.visit-hero) h1{animation:tsbSmashIn .55s .18s cubic-bezier(.3,1.4,.5,1) backwards}
-  .anim .hero .sub,
-  .anim :is(.menu-hero,.cat-hero,.visit-hero) p{animation:tsbFadeUp .55s .48s backwards}
-  .anim .hero .hero-cta{animation:tsbPopIn .45s .62s cubic-bezier(.3,1.6,.5,1) backwards}
-  .anim .hero-img-wrap{animation:tsbRiseUp .8s .35s cubic-bezier(.22,.9,.3,1) backwards}
-}
-
-/* Micro-interactions (cartoon-tactile) */
-.hero-stripe:hover .marquee{animation-play-state:paused}
-.mitem{transition:transform .18s ease}
-.mitem:hover{transform:translateX(5px)}
-.story-photo{transition:transform .25s ease, box-shadow .25s ease}
-.story-photo:hover{transform:rotate(-1deg) translate(-2px,-2px); box-shadow:11px 11px 0 var(--teal)}
-.icard img{transition:transform .4s ease}
-.icard:hover img{transform:scale(1.045)}
-.loc{transition:transform .16s ease, box-shadow .16s ease}
-.loc:hover{transform:translate(-3px,-3px); box-shadow:11px 11px 0 var(--ink)}
-/* press-down feel on chunky buttons */
-:is(.hero-cta,.nav-cta,.btn,.btn-submit,.order):active{
-  transform:translate(1px,1px)!important; box-shadow:1px 1px 0 var(--ink)!important}
-
-@media(prefers-reduced-motion:reduce){
-  .anim .rv{opacity:1; transform:none; transition:none}
-  .mitem:hover,.story-photo:hover,.loc:hover,.icard:hover img{transform:none}
-}
-.icard img,.story-photo{height:auto}
-/* =============== END TSB MOTION KIT =============== */
-</style>
-
-<style>
-/* ---------- MENU PAGE ---------- */
-.menu-hero{background:#B20925; color:var(--cream); text-align:center;
-  padding:clamp(46px,7vw,92px) 0 clamp(42px,6vw,76px)}
-.menu-hero .eyebrow{display:inline-block; font-family:'Bungee',sans-serif; font-size:12px;
-  letter-spacing:.18em; color:var(--mustard); border:2px solid var(--mustard);
-  border-radius:100px; padding:7px 18px; margin-bottom:20px}
-.menu-hero h1{font-family:'DynaPuff',cursive; font-weight:700; text-transform:uppercase;
-  font-size:clamp(42px,8.5vw,100px); line-height:.95; color:var(--cream);
-  text-shadow:0 3px 0 rgba(0,0,0,.12)}
-.menu-hero p{max-width:52ch; margin:20px auto 0; font-size:clamp(16px,2vw,19px);
-  color:var(--cream-2); opacity:.95; font-weight:500}
-
-.items{background:var(--cream); padding:clamp(46px,7vw,90px) 0}
-.items-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,3vw,34px)}
-.icard{background:var(--cream-2); border:3px solid var(--ink); border-radius:24px;
-  overflow:hidden; box-shadow:6px 6px 0 var(--ink); display:flex; flex-direction:column;
-  transition:transform .14s, box-shadow .14s; position:relative}
-.icard:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--ink)}
-.icard img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
-  border-bottom:3px solid var(--ink)}
-.icard .body{padding:22px 22px 24px; display:flex; flex-direction:column; flex:1}
-.icard h2{font-family:'DynaPuff',cursive; font-weight:700; text-transform:uppercase;
-  font-size:clamp(19px,2.2vw,25px); color:var(--teal); line-height:1; margin-bottom:10px}
-.icard .desc{font-size:14.5px; color:var(--teal-deep); flex:1; margin-bottom:16px; line-height:1.5}
-.icard .row{display:flex; align-items:center; justify-content:flex-start; gap:12px}
-.icard .price{font-family:'Bungee',sans-serif; color:var(--cherry); line-height:.8; text-align:left}
-.icard .price .cur{display:block; font-size:10.5px; letter-spacing:.06em; color:var(--teal-deep); margin-bottom:3px}
-.icard .price .num{font-size:clamp(24px,2.8vw,32px)}
-.icard .order{background:var(--mustard); color:var(--cherry-deep); font-family:'Bungee',sans-serif;
-  font-size:11.5px; padding:11px 20px; border-radius:100px; border:2.5px solid var(--ink);
-  box-shadow:2px 2px 0 var(--ink); transition:transform .1s, box-shadow .1s; white-space:nowrap}
-.icard .order:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
-.tagpill{position:absolute; top:15px; right:15px; z-index:2; background:var(--cherry);
-  color:var(--cream); font-family:'Bungee',sans-serif; font-size:9.5px; letter-spacing:.08em;
-  padding:6px 12px; border-radius:100px; border:2px solid var(--ink)}
-
-/* comes-with strip */
-.cw-strip{max-width:900px; margin:clamp(30px,4vw,44px) auto 0; border:3px solid var(--ink);
-  border-radius:100px; padding:15px 26px; text-align:center; background:var(--cream-2);
-  font-family:'Bungee',sans-serif; font-size:clamp(10.5px,1.3vw,13.5px); letter-spacing:.03em;
-  color:var(--ink); box-shadow:3px 3px 0 var(--ink)}
-
-/* order CTA band */
-.order-band{background:var(--teal); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
-  padding:clamp(44px,6vw,80px) 0; text-align:center; color:var(--cream)}
-.order-band h2{font-family:'DynaPuff',cursive; font-weight:700; text-transform:uppercase;
-  font-size:clamp(28px,4.5vw,50px); margin-bottom:12px; color:var(--cream)}
-.order-band p{max-width:44ch; margin:0 auto 26px; font-size:17px; color:var(--cream-2); opacity:.94}
-.order-band .btn{display:inline-block; background:var(--mustard); color:var(--cherry-deep);
-  font-family:'Bungee',sans-serif; font-size:17px; padding:16px 42px; border-radius:100px;
-  border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s}
-.order-band .btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink)}
-
-@media(max-width:980px){ .items-grid{grid-template-columns:repeat(2,1fr)} }
-@media(max-width:640px){ .items-grid{grid-template-columns:1fr} }
-</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.sandwichbox.co/#voco",
-      "name": "The Sandwich Box — Sheikh Zayed Road",
-      "servesCuisine": [
-        "Burgers",
-        "Smash Burgers",
-        "American",
-        "Fast Food"
-      ],
-      "priceRange": "AED 23–34",
-      "image": "https://www.sandwichbox.co/hero.jpg",
-      "url": "https://www.sandwichbox.co/",
-      "telephone": "+97143595021",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Voco Dubai by IHG, Sheikh Zayed Road",
-        "addressLocality": "Dubai",
-        "addressCountry": "AE"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/thesandwichbox",
-        "https://www.tiktok.com/@thesandwichbox"
-      ]
-    },
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.sandwichbox.co/#enoc",
-      "name": "The Sandwich Box — Motor City",
-      "servesCuisine": [
-        "Burgers",
-        "Smash Burgers",
-        "American",
-        "Fast Food"
-      ],
-      "priceRange": "AED 23–34",
-      "image": "https://www.sandwichbox.co/hero.jpg",
-      "url": "https://www.sandwichbox.co/",
-      "telephone": "+97145754616",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ENOC Tasjeel, Motor City",
-        "addressLocality": "Dubai",
-        "addressCountry": "AE"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "07:00",
-          "closes": "03:00"
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/thesandwichbox",
-        "https://www.tiktok.com/@thesandwichbox"
-      ]
-    },
-    {
-      "@type": "Restaurant",
-      "@id": "https://www.sandwichbox.co/#jumeirah",
-      "name": "The Sandwich Box — Jumeirah (Coming Soon)",
-      "servesCuisine": [
-        "Burgers",
-        "Smash Burgers",
-        "American",
-        "Fast Food"
-      ],
-      "priceRange": "AED 23–34",
-      "image": "https://www.sandwichbox.co/hero.jpg",
-      "url": "https://www.sandwichbox.co/",
-      "telephone": "+97143595021",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jumeirah Beach Road",
-        "addressLocality": "Jumeirah, Dubai",
-        "addressCountry": "AE"
-      },
-      "sameAs": [
-        "https://www.instagram.com/thesandwichbox",
-        "https://www.tiktok.com/@thesandwichbox"
-      ]
-    }
-  ]
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<script>document.documentElement.classList.add('anim')</script>
-
-<nav class="nav">
-  <div class="wrap nav-inner">
-    <a class='logo bungee' href='/'>THE<br>SANDWICH<br>BOX</a>
-    <div class="nav-links" id="navlinks">
-      <a href='/#story'>Story</a>
-      <a aria-current='page' href='/menu'>Menu</a>
-      <a href='/catering'>Catering</a>
-      <a href='/visit'>Visit</a>
-      <a class='nav-cta' href='/visit'>Order Now</a>
-    </div>
-    <button class="burger-menu" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<header class="menu-hero">
-  <div class="wrap">
-    <span class="eyebrow">The Menu</span>
-    <h1>Seriously<br>Fresh</h1>
-    <p>A tight menu, done right. Smashed to order, never sitting around.</p>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/" aria-label="The Sandwich Box, home"><img src="img/touch-icon.png" width="44" height="44" alt=""><span>The Sandwich Box</span></a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="/menu" aria-current="page">Menu</a>
+      <a href="/visit">Locations</a>
+      <a href="/catering">Catering</a>
+      <a href="/#story">Our story</a>
+    </nav>
+    <a class="btn btn--sun nav__order" href="/visit">Order now</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
 </header>
-
-<section class="items">
-  <div class="wrap">
-    <div class="items-grid">
-      
-      <article class="icard">
-        <span class="tagpill">Most Loved</span>
-        <img src="img/menu-1.webp" alt="TSBs Signature Smash from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>TSBs Signature Smash</h2>
-          <p class="desc">Our signature smash burger with homemade chilli jam and signature sauce.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">29</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="icard">
-        
-        <img src="img/menu-2.webp" alt="The OG Smash Burger from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>The OG Smash Burger</h2>
-          <p class="desc">Classic smash burger with lettuce, tomato, onion, mayo and cheese.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">27</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="icard">
-        <span class="tagpill">Loaded</span>
-        <img src="img/menu-3.webp" alt="A Smash Burger from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>A Smash Burger</h2>
-          <p class="desc">Double patty, quadruple cheese, signature sauce, tomato, lettuce, onion, jalapeños and mayo.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">34</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="icard">
-        
-        <img src="img/menu-4.webp" alt="The Chick Flick from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>The Chick Flick</h2>
-          <p class="desc">Crispy fried chicken burger with pepper mayo, pickles and home-made hot honey buffalo sauce.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">25</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="icard">
-        
-        <img src="img/menu-5.webp" alt="Mikey's from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>Mikey's</h2>
-          <p class="desc">Beef burger with cheese, ketchup and mayo.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">23</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="icard">
-        
-        <img src="img/menu-6.webp" alt="TSB's Crispy Strips from The Sandwich Box" width="800" height="600" decoding="async" loading="lazy">
-        <div class="body">
-          <h2>TSB's Crispy Strips</h2>
-          <p class="desc">Four pieces of crispy chicken strips with dip.</p>
-          <div class="row">
-            <span class="price"><span class="cur">AED</span><span class="num">26</span></span>
-          </div>
-        </div>
-      </article>
+<div class="sheet" id="menu" hidden>
+  <a class="big" href="/menu">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="big" href="/visit">Locations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="big" href="/catering">Catering <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="big" href="/#story">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn--sun btn--lg" href="/visit">Order now</a>
+  <p class="sheet__foot"><a href="https://www.instagram.com/thesandwichbox" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@thesandwichbox" target="_blank" rel="noopener">TikTok</a><a href="tel:+97143595021">+971 4 359 5021</a></p>
+</div>
+<main id="main">
+  <section class="top on-red">
+    <div class="wrap">
+      <p class="kicker">The menu</p>
+      <div class="top__row">
+        <h1>Seriously<br>fresh.</h1>
+        <p class="lead">A tight menu, done right. Smashed to order, never sitting around.</p>
+      </div>
+      <nav class="jump" aria-label="Parts of the menu" data-first-action><a href="#burgers">Smash burgers</a><a href="#chicken">Chicken</a><a href="#sides">Sides</a></nav>
     </div>
-    <div class="cw-strip">All burgers come with fresh-smashed beef, melted cheese &amp; our signature sauce</div>
-  </div>
-</section>
+  </section>
 
-<section class="order-band">
-  <div class="wrap">
-    <h2>Hungry Yet?</h2>
-    <p>Order ahead for pickup or delivery and skip the wait.</p>
-    <a class='btn' href='/visit'>Order Now</a>
-  </div>
-</section>
-
-<footer class="foot" id="visit">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="flogo">THE SANDWICH BOX</div>
-        <p>Real ingredients. Unreal taste.<br>Smashed fresh to order in Dubai.</p>
-        <div class="social">
-          <a href="https://www.instagram.com/thesandwichbox" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 10.1 2.6 10.5 2.6 12s0 1.9.1 3.1c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-3.1s0-1.9-.1-3.1c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1M12 7.1a4.9 4.9 0 100 9.8 4.9 4.9 0 000-9.8m0 8.1a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4m6.2-8.3a1.1 1.1 0 11-2.3 0 1.1 1.1 0 012.3 0"/></svg></a>
-          <a href="https://www.tiktok.com/@thesandwichbox" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.1a2.2 2.2 0 01-2.2 2.1 2.2 2.2 0 01-1-4.1 2.2 2.2 0 011.2-.3V11a5.2 5.2 0 00-5.3 5.2A5.2 5.2 0 0010.5 21a5.2 5.2 0 005.2-5.2V9.3a7.3 7.3 0 004.3 1.4V7.7a4.3 4.3 0 01-3.4-1.9"/></svg></a>
+  <section class="section">
+    <div class="wrap">
+      <div class="group" id="burgers">
+        <div class="group__head"><h2>Smash burgers</h2><span>4 burgers</span></div>
+        <ul class="dishes dishes--two">
+          <li><article class="dish dish--still" id="signature">
+          <span class="dish__photo"><span class="tag">Most loved</span><img src="img/menu-1.webp" width="800" height="600" alt="TSBs Signature Smash from The Sandwich Box" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">TSBs Signature Smash</h3><span class="price"><small>AED</small>29</span></span>
+          <span class="dish__desc">Our signature smash burger with homemade chilli jam and signature sauce.</span>
+        </article></li>
+          <li><article class="dish dish--still" id="og">
+          <span class="dish__photo"><img src="img/menu-2.webp" width="800" height="600" alt="The OG Smash Burger from The Sandwich Box" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">The OG Smash Burger</h3><span class="price"><small>AED</small>27</span></span>
+          <span class="dish__desc">Classic smash burger with lettuce, tomato, onion, mayo and cheese.</span>
+        </article></li>
+          <li><article class="dish dish--still" id="loaded">
+          <span class="dish__photo"><span class="tag">Loaded</span><img src="img/menu-3.webp" width="800" height="600" alt="A Smash Burger from The Sandwich Box" loading="lazy" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">A Smash Burger</h3><span class="price"><small>AED</small>34</span></span>
+          <span class="dish__desc">Double patty, quadruple cheese, signature sauce, tomato, lettuce, onion, jalapeños and mayo.</span>
+        </article></li>
+          <li><article class="dish dish--still" id="mikeys">
+          <span class="dish__photo"><img src="img/menu-5.webp" width="800" height="600" alt="Mikey's from The Sandwich Box" loading="lazy" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">Mikey’s</h3><span class="price"><small>AED</small>23</span></span>
+          <span class="dish__desc">Beef burger with cheese, ketchup and mayo.</span>
+        </article></li>
+        </ul>
+      </div>
+      <div class="group" id="chicken">
+        <div class="group__head"><h2>Chicken</h2><span>2 ways</span></div>
+        <ul class="dishes dishes--two">
+          <li><article class="dish dish--still" id="chick">
+          <span class="dish__photo"><img src="img/menu-4.webp" width="800" height="600" alt="The Chick Flick from The Sandwich Box" loading="lazy" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">The Chick Flick</h3><span class="price"><small>AED</small>25</span></span>
+          <span class="dish__desc">Crispy fried chicken burger with pepper mayo, pickles and home-made hot honey buffalo sauce.</span>
+        </article></li>
+          <li><article class="dish dish--still" id="strips">
+          <span class="dish__photo"><img src="img/menu-6.webp" width="800" height="600" alt="TSB's Crispy Strips from The Sandwich Box" loading="lazy" decoding="async"></span>
+          <span class="dish__row"><h3 class="dish__name">TSB’s Crispy Strips</h3><span class="price"><small>AED</small>26</span></span>
+          <span class="dish__desc">Four pieces of crispy chicken strips with dip.</span>
+        </article></li>
+        </ul>
+      </div>
+      <div class="group" id="sides">
+        <div class="group__head"><h2>Sides</h2><span>1 side</span></div>
+        <div class="extras">
+          <div class="side" id="fries">
+          <img src="img/fries-seasoned.jpg" width="520" height="520" alt="Seasoned fries from The Sandwich Box" loading="lazy" decoding="async">
+          <div><p class="side__name">Seasoned Fries</p><p class="side__note">Add them to anything.</p></div>
+          <span class="price"><small>AED</small>16</span>
         </div>
-      </div>
-      <div>
-        <h4>Visit Us</h4>
-        <p><strong style="color:var(--cream)">Sheikh Zayed Road</strong><br>Voco Dubai by IHG</p>
-        <p style="margin-top:12px"><strong style="color:var(--cream)">Motor City</strong><br>ENOC Tasjeel, Dubai</p>
-        <p style="margin-top:12px"><strong style="color:var(--cream)">Jumeirah</strong><br>Jumeirah Beach Road <em style="color:var(--mustard);font-style:normal">(Coming Soon)</em></p>
-      </div>
-      <div>
-        <h4>Get In Touch</h4>
-        <p><a href="tel:+97143595021">+971 4 359 5021</a></p>
-        <p><a href="mailto:info@thesandwichbox.com">info@thesandwichbox.com</a></p>
-        <p style="margin-top:12px;color:#B9AEA0">Sheikh Zayed Rd: 24/7<br>Motor City: 7am–3am</p>
+          <p class="promise">All burgers come with fresh-smashed beef, melted cheese &amp; our signature sauce.</p>
+        </div>
       </div>
     </div>
-    <div class="foot-bottom">© 2026 The Sandwich Box. All rights reserved.</div>
+  </section>
+
+  <section class="section section--tight on-red">
+    <div class="wrap call">
+      <div><h2>Hungry yet?</h2><p>Order ahead for pickup or delivery and skip the wait.</p></div>
+      <a class="btn btn--sun btn--lg" href="/visit">Order now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__say">Real ingredients.<br><em>Unreal taste.</em></p>
+    <div class="foot__cols">
+      <div>
+        <p class="foot__h">Visit</p>
+        <ul>
+          <li><b>Sheikh Zayed Road</b>Voco Dubai by IHG · 24/7</li>
+          <li><b>Motor City</b>ENOC Tasjeel · 7am–3am</li>
+          <li><b>Jumeirah</b>Jumeirah Beach Road</li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__h">Get in touch</p>
+        <ul>
+          <li><a href="tel:+97143595021">+971 4 359 5021</a></li>
+          <li><a href="mailto:info@thesandwichbox.com">info@thesandwichbox.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__h">Follow</p>
+        <ul>
+          <li><a href="https://www.instagram.com/thesandwichbox" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@thesandwichbox" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__h">Pages</p>
+        <ul>
+          <li><a href="/menu">Menu</a></li>
+          <li><a href="/visit">Locations</a></li>
+          <li><a href="/catering">Catering</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__end"><span>© 2026 The Sandwich Box. All rights reserved.</span><span>Smashed fresh to order in Dubai.</span></p>
   </div>
 </footer>
-
-<script>
-  const b=document.getElementById('burger'), n=document.getElementById('navlinks');
-  if(b&&n){
-    b.addEventListener('click',()=>n.classList.toggle('open'));
-    n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')));
-  }
-</script>
-
-<script>
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sels='.story-grid>*,.quote .wrap,.menu-head,.mitem,.upgrade,.comes-with,.menu-cta-row,'+
-           '.cater .wrap>*,.icard,.order-band .wrap>*,.perk,.formcard,.loc';
-  var els=Array.prototype.slice.call(document.querySelectorAll(sels));
-  if(!els.length || !('IntersectionObserver' in window)) return;
-  els.forEach(function(el){el.classList.add('rv')});
-  els.forEach(function(el){
-    var sibs=els.filter(function(e){return e.parentElement===el.parentElement});
-    el.style.transitionDelay=Math.min(sibs.indexOf(el)*80,400)+'ms';
-  });
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('rv-in'); io.unobserve(en.target);}
-    });
-  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el)});
-})();
-</script>
-
+<div class="bar"><a class="btn btn--red btn--lg" href="/visit">Order now</a></div>
+<script src="js/site.js" defer></script>
 </body>
 </html>
